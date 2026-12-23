@@ -7,9 +7,7 @@
 <style>
   :root {
     --bg: #050507;
-    --nav-bg: rgba(7, 7, 10, 0.88);
-    --surface: #121218;
-    --surface-2: #191922;
+    --nav-bg: rgba(7, 7, 10, 0.92);
     --red: #c92525;
     --red-bright: #e03131;
     --ember: #ff6b35;
@@ -19,7 +17,6 @@
     --line: rgba(255, 255, 255, 0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
   body {
     font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: var(--bg);
@@ -28,7 +25,7 @@
     overflow-x: hidden;
   }
 
-  /* Sticky Topbar matching reference */
+  /* Topbar with embossed page tabs */
   .topbar {
     position: sticky; top: 0; z-index: 50;
     backdrop-filter: blur(14px);
@@ -36,63 +33,77 @@
     border-bottom: 1px solid var(--line);
   }
   .topbar-inner {
-    width: min(1440px, 94vw);
+    width: min(1680px, 96vw);
     margin: 0 auto;
-    height: 70px;
-    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    min-height: 74px;
+    padding: 10px 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
   }
   .brand {
     display: flex; align-items: center; gap: 11px;
-    text-decoration: none; color: var(--text); font-weight: 800;
+    background: none; border: none; color: var(--text); font-weight: 800;
     font-size: clamp(13px, 1.1vw, 15px); letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; flex-shrink: 0;
   }
   .brand img {
-    width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
     border: 1.5px solid rgba(224, 49, 49, 0.75);
     box-shadow: 0 0 14px rgba(201, 37, 37, 0.45);
   }
-  .nav-links {
-    display: flex; align-items: center; gap: clamp(14px, 2.2vw, 34px);
-    flex-wrap: wrap;
+
+  /* Embossed top tabs */
+  .top-tabs {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    flex: 1 1 auto; justify-content: center;
   }
-  .nav-links a, .nav-links button {
-    background: none; border: none; color: #c7cbd4;
-    font-size: clamp(13px, 1vw, 14.5px); font-weight: 500;
-    cursor: pointer; text-decoration: none; transition: color .18s ease;
-    padding: 6px 2px;
+  .tab-btn {
+    padding: 9px 15px; border-radius: 10px; cursor: pointer;
+    background: linear-gradient(145deg, #191a22, #101116);
+    border: 1px solid var(--line); color: #b8bec8;
+    font-weight: 700; font-size: clamp(12px, 0.9vw, 13.5px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.55), inset 1px 1px 0 rgba(255,255,255,0.09);
+    transition: all .16s ease; white-space: nowrap;
   }
-  .nav-links a:hover, .nav-links button:hover, .nav-links button.active {
+  .tab-btn:hover { color: #fff; border-color: rgba(224,49,49,0.5); transform: translateY(-1px); }
+  .tab-btn.active {
     color: #fff;
+    background: linear-gradient(180deg, #dc2b2b, #9e1616);
+    border-color: rgba(255,255,255,0.24);
+    box-shadow: 0 8px 20px rgba(201,37,37,0.42), inset 1px 1px 0 rgba(255,255,255,0.26);
   }
+
   .nav-cta {
-    padding: 10px 18px; border-radius: 8px;
-    background: linear-gradient(145deg, #1b1c22, #111216);
-    border: 1px solid rgba(255,255,255,0.12);
-    color: #fff; font-size: 13.5px; font-weight: 600;
-    text-decoration: none; white-space: nowrap;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.55), inset 1px 1px 0 rgba(255,255,255,0.14);
+    padding: 10px 18px; border-radius: 9px; cursor: pointer; flex-shrink: 0;
+    background: linear-gradient(145deg, #1f2028, #111216);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.55), inset 1px 1px 0 rgba(255,255,255,0.15);
     transition: transform .18s ease, border-color .18s ease;
   }
-  .nav-cta:hover { transform: translateY(-2px); border-color: rgba(224, 49, 49, 0.65); }
+  .nav-cta:hover { transform: translateY(-2px); border-color: rgba(224, 49, 49, 0.7); }
 
-  /* Full-bleed Hero matching reference */
+  /* Standalone Pages */
+  .page { display: none; min-height: calc(100dvh - 74px); }
+  .page.active { display: block; animation: pageIn .2s ease; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Full-bleed Hero (Home page only) */
   .hero {
-    position: relative;
-    min-height: calc(100dvh - 70px);
+    min-height: calc(100dvh - 74px);
     display: flex; align-items: center;
-    padding: clamp(36px, 5vw, 72px) 0;
+    padding: clamp(36px, 5vw, 76px) 0;
     background:
       radial-gradient(circle at 72% 52%, rgba(165, 22, 22, 0.42) 0%, rgba(92, 10, 10, 0.18) 34%, rgba(5, 5, 7, 0) 66%),
       linear-gradient(180deg, #060608 0%, #050507 100%);
-    border-bottom: 1px solid var(--line);
   }
   .hero-inner {
-    width: min(1440px, 94vw);
+    width: min(1560px, 94vw);
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(300px, 1.15fr) minmax(260px, 0.85fr);
     align-items: center;
-    gap: clamp(32px, 5vw, 72px);
+    gap: clamp(32px, 5vw, 76px);
   }
   .hero-kicker {
     display: inline-flex; align-items: center; gap: 8px;
@@ -100,22 +111,20 @@
     color: #ff9c8a; font-weight: 700; margin-bottom: 14px;
   }
   .hero h1 {
-    font-size: clamp(42px, 6.2vw, 84px);
+    font-size: clamp(44px, 6.4vw, 88px);
     line-height: 1.02; font-weight: 800; letter-spacing: -0.03em;
     color: #fff;
   }
   .hero h1 span { color: var(--red-bright); }
   .hero p {
-    margin-top: 20px; max-width: 56ch;
+    margin-top: 20px; max-width: 58ch;
     color: var(--muted); font-size: clamp(15px, 1.25vw, 19px); line-height: 1.62;
   }
-  .hero-actions {
-    margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px;
-  }
+  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px; }
   .btn-primary {
     padding: 14px 28px; border-radius: 9px; border: none; cursor: pointer;
     background: linear-gradient(180deg, #dc2b2b, #a91818);
-    color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    color: #fff; font-weight: 700; font-size: 15px;
     box-shadow: 0 14px 30px rgba(201, 37, 37, 0.35), inset 1px 1px 0 rgba(255,255,255,0.25);
     transition: transform .18s ease, filter .18s ease;
   }
@@ -124,254 +133,239 @@
     padding: 14px 26px; border-radius: 9px; cursor: pointer;
     background: linear-gradient(145deg, #1b1c22, #101115);
     border: 1px solid rgba(255,255,255,0.12);
-    color: #e6e8ee; font-weight: 600; font-size: 15px; text-decoration: none;
+    color: #e6e8ee; font-weight: 600; font-size: 15px;
     box-shadow: 0 12px 24px rgba(0,0,0,0.6), inset 1px 1px 0 rgba(255,255,255,0.12);
     transition: transform .18s ease, border-color .18s ease;
   }
   .btn-secondary:hover { transform: translateY(-2px); border-color: rgba(255,107,53,0.5); }
 
-  .mascot-stage {
-    display: flex; justify-content: center; align-items: center;
-    position: relative;
-  }
+  .mascot-stage { display: flex; justify-content: center; align-items: center; }
   .mascot-sticker {
-    width: min(420px, 78vw);
+    width: min(440px, 78vw);
     aspect-ratio: 1 / 1;
     border-radius: 36px;
     padding: 10px;
     background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(235,235,240,0.82));
-    box-shadow:
-      0 30px 70px rgba(0, 0, 0, 0.85),
-      0 0 90px rgba(224, 49, 49, 0.42);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 90px rgba(224, 49, 49, 0.42);
     transform: perspective(1000px) rotateY(-6deg) rotateX(3deg);
     transition: transform .35s ease;
   }
   .mascot-sticker:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02); }
-  .mascot-sticker img {
-    width: 100%; height: 100%; object-fit: cover; border-radius: 28px; display: block;
-  }
+  .mascot-sticker img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; display: block; }
 
-  /* Main Workspace Section */
-  .section {
-    width: min(1440px, 94vw);
+  /* Dedicated Sub-Pages */
+  .subpage {
+    width: min(1560px, 94vw);
     margin: 0 auto;
-    padding: clamp(44px, 5vw, 76px) 0;
+    padding: clamp(36px, 5vw, 72px) 0 96px;
   }
-  .section-head {
+  .subpage-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-    gap: 16px; margin-bottom: 24px;
+    gap: 16px; margin-bottom: 30px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
   }
-  .section-head h2 {
-    font-size: clamp(26px, 3vw, 40px); font-weight: 800; letter-spacing: -0.02em;
-  }
-  .section-head p { color: var(--muted); max-width: 56ch; font-size: 15px; }
+  .subpage-head h2 { font-size: clamp(30px, 3.8vw, 52px); font-weight: 800; letter-spacing: -0.03em; }
+  .subpage-head p { color: var(--muted); max-width: 62ch; font-size: clamp(14px, 1.15vw, 17px); margin-top: 6px; }
 
-  /* Embossed Tab Switcher */
-  .tab-strip {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px;
-  }
-  .tab-btn {
-    padding: 11px 18px; border-radius: 10px; cursor: pointer;
-    background: linear-gradient(145deg, #191a22, #101116);
-    border: 1px solid var(--line); color: var(--muted);
-    font-weight: 700; font-size: 13.5px;
-    box-shadow: 0 8px 18px rgba(0,0,0,0.5), inset 1px 1px 0 rgba(255,255,255,0.09);
-    transition: all .18s ease;
-  }
-  .tab-btn:hover { color: #fff; border-color: rgba(224,49,49,0.5); }
-  .tab-btn.active {
-    color: #fff;
-    background: linear-gradient(180deg, #dc2b2b, #9e1616);
-    border-color: rgba(255,255,255,0.22);
-    box-shadow: 0 10px 24px rgba(201,37,37,0.38), inset 1px 1px 0 rgba(255,255,255,0.25);
-  }
-  .panel { display: none; }
-  .panel.active { display: block; animation: fade .2s ease; }
-  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* 3D Embossed Cards */
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 22px;
   }
   .card {
     background: linear-gradient(155deg, #171821 0%, #0d0e13 100%);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow:
-      0 18px 36px rgba(0,0,0,0.65),
-      inset 1px 1px 0 rgba(255,255,255,0.12),
-      inset -2px -2px 6px rgba(0,0,0,0.75);
+    border-radius: 18px;
+    padding: clamp(20px, 2vw, 28px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.68), inset 1px 1px 0 rgba(255,255,255,0.12), inset -2px -2px 6px rgba(0,0,0,0.75);
     transition: transform .22s ease, border-color .22s ease;
   }
   .card:hover { transform: translateY(-5px); border-color: rgba(224,49,49,0.48); }
-  .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #fff; }
-  .card p { color: var(--muted); font-size: 14px; line-height: 1.58; }
+  .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+  .card p { color: var(--muted); font-size: 14.5px; line-height: 1.6; }
 
   .pill {
     display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
-    padding: 4px 9px; border-radius: 6px; margin-bottom: 12px;
+    padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
     background: rgba(224,49,49,0.16); color: #ff9c8a; border: 1px solid rgba(224,49,49,0.35);
   }
   .pill.ok { background: rgba(46,204,113,0.14); color: #7ef2ad; border-color: rgba(46,204,113,0.35); }
   .pill.gold { background: rgba(255,107,53,0.16); color: #ffb38a; border-color: rgba(255,107,53,0.38); }
 
   .search {
-    width: 100%; padding: 14px 18px; border-radius: 11px; margin-bottom: 18px;
+    width: 100%; padding: 15px 20px; border-radius: 12px; margin-bottom: 22px;
     background: #0b0c10; border: 1px solid rgba(255,255,255,0.12); color: #fff;
-    font-size: 15px; outline: none;
-    box-shadow: inset 2px 2px 6px rgba(0,0,0,0.75);
+    font-size: 15px; outline: none; box-shadow: inset 2px 2px 6px rgba(0,0,0,0.75);
   }
   .search:focus { border-color: var(--red-bright); }
-
   code {
     background: rgba(0,0,0,0.6); color: #ff9f8a; padding: 2px 7px; border-radius: 6px;
     border: 1px solid rgba(255,107,53,0.28); font-size: 13px;
   }
 
   .tools-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 13px; margin-top: 22px;
   }
   .tool {
     background: linear-gradient(145deg, #161720, #0d0e13);
-    border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+    border: 1px solid var(--line); border-radius: 13px; padding: 15px;
     box-shadow: 0 8px 18px rgba(0,0,0,0.5), inset 1px 1px 0 rgba(255,255,255,0.08);
   }
   .tool small { display: block; color: var(--muted); margin-top: 6px; font-size: 12.5px; line-height: 1.45; }
 
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 28px 0 42px;
-    text-align: center; color: var(--muted); font-size: 13px;
-  }
-
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .hero-inner { grid-template-columns: 1fr; text-align: center; }
     .hero p { margin: 18px auto 0; }
     .hero-actions { justify-content: center; }
-    .nav-links { display: none; }
+    .top-tabs { justify-content: flex-start; }
   }
 </style>
 </head>
 <body>
 
-  <!-- TOPBAR -->
+  <!-- TOPBAR WITH EMBOSSED PAGE TABS -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">
+      <button class="brand" onclick="openPage('home')">
         <img src="vixen-pfp.png.png" alt="Vixen" />
         <span>VIXEN</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#top">Home</a>
-        <a href="#deck" onclick="selectTab('features')">Features</a>
-        <a href="#deck" onclick="selectTab('commands')">Commands</a>
-        <a href="#deck" onclick="selectTab('testimonials')">Testimonials</a>
+      </button>
+
+      <nav class="top-tabs" role="tablist">
+        <button class="tab-btn active" data-page="home" onclick="openPage('home')">Home</button>
+        <button class="tab-btn" data-page="features" onclick="openPage('features')">Features</button>
+        <button class="tab-btn" data-page="commands" onclick="openPage('commands')">Commands</button>
+        <button class="tab-btn" data-page="ranks" onclick="openPage('ranks')">Visa Desk & Ranks</button>
+        <button class="tab-btn" data-page="market" onclick="openPage('market')">Black Market & Attachés</button>
+        <button class="tab-btn" data-page="midnight" onclick="openPage('midnight')">Midnight Cards & Tools</button>
+        <button class="tab-btn" data-page="deploy" onclick="openPage('deploy')">Deploy for Clients</button>
       </nav>
-      <a href="#deck" class="nav-cta" onclick="selectTab('deploy')">Add to Discord</a>
+
+      <button class="nav-cta" onclick="openPage('deploy')">Add to Discord</button>
     </div>
   </header>
 
-  <!-- FULL-BLEED HERO -->
-  <section id="top" class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-kicker">Powered by Gemini Neon • Discord.js v14</div>
-        <h1>Take Your Server to the <span>Next Level</span></h1>
-        <p>
-          Meet <strong>Vixen</strong> — an autonomous AI Discord operative built for real conversations, sharp roasts, private AI-reviewed Visa applications, Black Market economy runs, midnight auto-refresh cards, and natural-language server administration.
-        </p>
-        <div class="hero-actions">
-          <a href="#deck" class="btn-primary" onclick="selectTab('deploy')">Add to Discord</a>
-          <a href="#deck" class="btn-secondary" onclick="selectTab('commands')">View Commands</a>
+  <!-- PAGE 1: HOME -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-kicker">Powered by Gemini Neon • Discord.js v14</div>
+          <h1>Take Your Server to the <span>Next Level</span></h1>
+          <p>
+            Meet <strong>Vixen</strong> — an autonomous AI Discord operative built for real conversations, sharp roasts, private AI-reviewed Visa applications, Black Market economy runs, midnight auto-refresh cards, and natural-language server administration.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="openPage('deploy')">Add to Discord</button>
+            <button class="btn-secondary" onclick="openPage('commands')">View Commands</button>
+          </div>
         </div>
-      </div>
-
-      <div class="mascot-stage">
-        <div class="mascot-sticker">
-          <img src="vixen-pfp.png.png" alt="Vixen Mascot" />
+        <div class="mascot-stage">
+          <div class="mascot-sticker">
+            <img src="vixen-pfp.png.png" alt="Vixen Mascot" />
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE CLIENT GUIDE DECK -->
-  <section id="deck" class="section">
-    <div class="section-head">
-      <div>
-        <h2>Command Deck & Documentation</h2>
-        <p>Everything a client or server owner needs to deploy, configure, and run Vixen.</p>
+  <!-- PAGE 2: FEATURES -->
+  <section id="page-features" class="page">
+    <div class="subpage">
+      <div class="subpage-head">
+        <div>
+          <h2>Features</h2>
+          <p>Conversational AI, savage roasts, zero-spam Visa workflows, and live automation.</p>
+        </div>
+        <span class="pill ok">GEMINI NEON</span>
       </div>
-      <span class="pill ok">GEMINI NEON • ACTIVE</span>
-    </div>
-
-    <div class="tab-strip" role="tablist">
-      <button class="tab-btn active" data-tab="features" onclick="selectTab('features')">Features</button>
-      <button class="tab-btn" data-tab="commands" onclick="selectTab('commands')">Commands</button>
-      <button class="tab-btn" data-tab="ranks" onclick="selectTab('ranks')">Visa Desk & Ranks</button>
-      <button class="tab-btn" data-tab="market" onclick="selectTab('market')">Black Market & Attachés</button>
-      <button class="tab-btn" data-tab="midnight" onclick="selectTab('midnight')">Midnight Cards & Tools</button>
-      <button class="tab-btn" data-tab="testimonials" onclick="selectTab('testimonials')">Testimonials</button>
-      <button class="tab-btn" data-tab="deploy" onclick="selectTab('deploy')">Deploy for Clients</button>
-    </div>
-
-    <!-- FEATURES -->
-    <div id="features" class="panel active">
       <div class="cards">
-        <div class="card">
-          <span class="pill gold">CONVERSATION & ROASTS</span>
-          <h3>Actual AI Personality</h3>
-          <p>Powered by Gemini Neon. She holds real back-and-forth conversations, remembers context, answers questions in-character, and delivers savage-but-fun roasts on demand.</p>
-        </div>
-        <div class="card">
-          <span class="pill ok">PRIVATE VISA DESK</span>
-          <h3>Zero-Spam Applications</h3>
-          <p>Members click <strong>Apply for Rank Up</strong> on <code>!visapanel</code> for an ephemeral role picker, reason dropdown, and 3-question AI modal — verdicts stay strictly private.</p>
-        </div>
-        <div class="card">
-          <span class="pill">AUTONOMOUS ADMIN</span>
-          <h3>#red-phone Control</h3>
-          <p>Staff talk to Vixen in <code>#red-phone</code> with a live server snapshot and 18 backend tools to build channels, manage roles, post embeds, pin messages, and reset context with <code>!reset</code>.</p>
-        </div>
+        <div class="card"><span class="pill gold">AI CORE</span><h3>Real Conversations & Roasts</h3><p>Powered by Gemini Neon. Holds multi-turn context, answers questions in-character, and roasts clips or bad ideas on demand.</p></div>
+        <div class="card"><span class="pill ok">EPHEMERAL</span><h3>Private Visa Desk</h3><p>Members click <strong>Apply for Rank Up</strong> on <code>!visapanel</code> for a private role picker, reason dropdown, and 3-question AI modal.</p></div>
+        <div class="card"><span class="pill">AGENTIC</span><h3>#red-phone Command Center</h3><p>Live server snapshot + 18 backend tools to manage channels, roles, pins, embeds, and context resets via <code>!reset</code>.</p></div>
+        <div class="card"><span class="pill ok">WATCHERS</span><h3>Live Alerts & Portal</h3><p>Includes <code>tiktok_live.js</code>, <code>live_alerts.js</code>, dynamic presence status, and the port 3000 dashboard with backups.</p></div>
       </div>
     </div>
+  </section>
 
-    <!-- COMMANDS -->
-    <div id="commands" class="panel">
+  <!-- PAGE 3: COMMANDS -->
+  <section id="page-commands" class="page">
+    <div class="subpage">
+      <div class="subpage-head">
+        <div>
+          <h2>Commands</h2>
+          <p>Searchable reference for staff and member triggers.</p>
+        </div>
+        <span class="pill">DISCORD.JS v14</span>
+      </div>
       <input type="text" class="search" id="cmdFilter" placeholder="Filter commands (visapanel, apply, heist, coinflip, reset)..." onkeyup="filterCommands()" />
       <div class="cards" id="cmdCards">
         <div class="card cmd-card"><span class="pill">ADMIN</span><h3><code>!visapanel</code></h3><p>Spawns the interactive Visa & Attaché Desk panel with self-toggle role menus and the private Apply for Rank Up button.</p></div>
-        <div class="card cmd-card"><span class="pill ok">VISA</span><h3><code>!apply</code></h3><p>Text-command fallback for rank applications in chat. The ephemeral desk button is recommended for clean channels.</p></div>
+        <div class="card cmd-card"><span class="pill ok">VISA</span><h3><code>!apply</code></h3><p>Text-command fallback for rank applications in chat. Use the desk button for private ephemeral flow.</p></div>
         <div class="card cmd-card"><span class="pill gold">ECONOMY</span><h3><code>!heist</code> & <code>!coinflip</code></h3><p>High-risk credit games isolated to <code>#black-market</code> alongside the 20-item shop grind.</p></div>
         <div class="card cmd-card"><span class="pill">ADMIN</span><h3><code>!reset</code></h3><p>Clears Vixen's <code>#red-phone</code> Gemini Neon conversation buffer so newly wired tools register immediately.</p></div>
       </div>
     </div>
+  </section>
 
-    <!-- RANKS -->
-    <div id="ranks" class="panel">
+  <!-- PAGE 4: VISA DESK & RANKS -->
+  <section id="page-ranks" class="page">
+    <div class="subpage">
+      <div class="subpage-head">
+        <div>
+          <h2>Visa Desk & Ranks</h2>
+          <p>6-step AI-reviewed progression ladder with strict hierarchy locks.</p>
+        </div>
+        <span class="pill gold">AI REVIEWED</span>
+      </div>
       <div class="cards">
         <div class="card"><span class="pill ok">AUTO-JOIN</span><h3>Tourist Visa</h3><p>Default entry role assigned to every new arrival before applying.</p></div>
-        <div class="card"><span class="pill gold">01 → 06 LADDER</span><h3>Green Card → State Media</h3><p>Green Card Holder, Embassy Operative, Contraband Kingpin, Diplomatic Immunity, Black Site Clearance, and State Media — all AI-reviewed.</p></div>
-        <div class="card"><span class="pill">LOCKED CEILING</span><h3>Protected Hierarchy</h3><p>Top clearance roles (Secret Service, Chief of Staff, Vixen, Supreme Commander) are hard-locked from application mutations.</p></div>
+        <div class="card"><span class="pill">STEP 01</span><h3>Green Card Holder</h3><p>Official resident status for active, drama-free members running games with the crew.</p></div>
+        <div class="card"><span class="pill">STEP 02</span><h3>Embassy Operative</h3><p>Trusted regular active in chat and voice channels who clutches up for teammates.</p></div>
+        <div class="card"><span class="pill gold">STEP 03</span><h3>Contraband Kingpin</h3><p>Black Market grinder, high roller, and hype maker flexing rare shop gear.</p></div>
+        <div class="card"><span class="pill">STEP 04</span><h3>Diplomatic Immunity</h3><p>Respected rep who keeps comms level-headed and has active members vouching.</p></div>
+        <div class="card"><span class="pill">STEP 05</span><h3>Black Site Clearance</h3><p>Core veteran helping onboard new folks and pitching real server improvements.</p></div>
+        <div class="card"><span class="pill ok">STEP 06</span><h3>State Media</h3><p>Streamers, clippers, and creators actively repping The Embassy live.</p></div>
+        <div class="card"><span class="pill">LOCKED</span><h3>Clearance Ceiling</h3><p>Secret Service, Chief of Staff, Vixen, and Supreme Commander are exempt from application mutations.</p></div>
       </div>
     </div>
+  </section>
 
-    <!-- MARKET & ATTACHES -->
-    <div id="market" class="panel">
+  <!-- PAGE 5: BLACK MARKET & ATTACHÉS -->
+  <section id="page-market" class="page">
+    <div class="subpage">
+      <div class="subpage-head">
+        <div>
+          <h2>Black Market & Attachés</h2>
+          <p>Economy isolation, 20-item shop grind, and self-toggle sector ping roles.</p>
+        </div>
+        <span class="pill gold">20-ITEM SHOP</span>
+      </div>
       <div class="cards">
-        <div class="card"><span class="pill gold">20-ITEM SHOP</span><h3>Black Market Progression</h3><p>Slow, rewarding credit economy in <code>#black-market</code>. Rare gear flexes carry real weight when members apply for <strong>Contraband Kingpin</strong>.</p></div>
-        <div class="card"><span class="pill ok">SELF-TOGGLE</span><h3>Attaché Sector Roles</h3><p>Opt-in ping roles for <strong>Aerial</strong> (Rocket League), <strong>Street</strong> (GTA RP), <strong>SWAT</strong> (Apex), <strong>Imports</strong> (Forza/BeamNG/sims), and <strong>Propaganda Subscriber</strong> (live alerts).</p></div>
+        <div class="card"><span class="pill gold">ECONOMY</span><h3>#black-market Isolation</h3><p>All gambling, heists, coinflips, and shop runs stay strictly inside <code>#black-market</code>. Rare gear flexes boost Kingpin apps.</p></div>
+        <div class="card"><span class="pill ok">AERIAL</span><h3>Aerial Attaché</h3><p>Rocket League squad finder, ranked lobbies, and clip alerts.</p></div>
+        <div class="card"><span class="pill ok">STREET</span><h3>Street Attaché</h3><p>GTA V FiveM / CityLife RP sessions and crew meetups.</p></div>
+        <div class="card"><span class="pill ok">SWAT</span><h3>SWAT Attaché</h3><p>Apex Legends and competitive shooter squad pings.</p></div>
+        <div class="card"><span class="pill ok">IMPORTS</span><h3>Imports Attaché</h3><p>Forza Horizon, BeamNG, Farming Sim, and car/sim lobbies.</p></div>
+        <div class="card"><span class="pill ok">ALERTS</span><h3>Propaganda Subscriber</h3><p>Opt-in alerts for livestreams, TikTok uploads, and server announcements.</p></div>
       </div>
     </div>
+  </section>
 
-    <!-- MIDNIGHT CARDS & TOOLS -->
-    <div id="midnight" class="panel">
-      <div class="card" style="margin-bottom:20px;">
-        <span class="pill ok">00:00 EST AUTO-REFRESH</span>
-        <h3>Non-Disruptive Daily Cards</h3>
-        <p><code>daily_cards.js</code> tracks registered cards in <code>data/daily_cards.json</code>. Every night at midnight EST, Vixen unpins and deletes <strong>only her own old card</strong> — never touching user chats — then reposts and re-pins it.</p>
+  <!-- PAGE 6: MIDNIGHT CARDS & TOOLS -->
+  <section id="page-midnight" class="page">
+    <div class="subpage">
+      <div class="subpage-head">
+        <div>
+          <h2>Midnight Cards & Tools</h2>
+          <p>00:00 EST non-disruptive card refreshes plus all 18 live AI tools.</p>
+        </div>
+        <span class="pill ok">00:00 EST</span>
+      </div>
+      <div class="card">
+        <span class="pill ok">DAILY_CARDS.JS</span>
+        <h3>Non-Disruptive Refresh</h3>
+        <p>Tracked cards in <code>data/daily_cards.json</code> unpin and delete <strong>only Vixen's old card</strong> at midnight EST — never touching user chats — then repost and re-pin.</p>
       </div>
       <div class="tools-grid">
         <div class="tool"><code>post_embed</code><small>Post, pin & schedule midnight refresh</small></div>
@@ -394,32 +388,32 @@
         <div class="tool"><code>purge_channel</code><small>Bulk-clean channel messages</small></div>
       </div>
     </div>
+  </section>
 
-    <!-- TESTIMONIALS -->
-    <div id="testimonials" class="panel">
-      <div class="cards">
-        <div class="card"><span class="pill ok">VERIFIED OPS</span><h3>“Zero Modmail Clutter”</h3><p>Ephemeral Visa modals and AI screening cut our manual role tickets down to almost nothing while keeping the roast energy alive.</p></div>
-        <div class="card"><span class="pill gold">NIGHTLY CREWS</span><h3>“Pinned Guides Never Go Stale”</h3><p>Midnight EST card refreshes keep <code>#black-market</code> and rule embeds at the bottom of the pin stack without nuking chat history.</p></div>
+  <!-- PAGE 7: DEPLOY FOR CLIENTS -->
+  <section id="page-deploy" class="page">
+    <div class="subpage">
+      <div class="subpage-head">
+        <div>
+          <h2>Deploy for Clients</h2>
+          <p>White-label handoff checklist for new Discord servers.</p>
+        </div>
+        <span class="pill ok">READY</span>
       </div>
-    </div>
-
-    <!-- DEPLOY -->
-    <div id="deploy" class="panel">
       <div class="cards">
-        <div class="card"><span class="pill">WHITE-LABEL READY</span><h3>Client Deployment Package</h3><p>Includes Node.js/Discord.js v14 runtime, Gemini Neon integration, SQLite economy/leveling, port 3000 dashboard & backups, TikTok/live watchers, and custom role ladders.</p></div>
-        <div class="card"><span class="pill ok">NEXT STEP</span><h3>Launch on Your Server</h3><p>Provision bot credentials, map your clearance ceiling roles, run <code>!visapanel</code>, and drop <code>!reset</code> inside <code>#red-phone</code> to arm all 18 tools.</p></div>
+        <div class="card"><span class="pill">STACK</span><h3>Full Runtime Package</h3><p>Node.js / Discord.js v14, Gemini Neon integration, SQLite economy & leveling, port 3000 dashboard & backups, and TikTok/live watchers.</p></div>
+        <div class="card"><span class="pill ok">ONBOARDING</span><h3>Launch Sequence</h3><p>Provision credentials, map protected clearance ceiling roles, spawn <code>!visapanel</code>, and run <code>!reset</code> inside <code>#red-phone</code>.</p></div>
       </div>
     </div>
   </section>
 
-  <footer>VIXEN • Gemini Neon Discord Operative • Client Field Guide (<code>vixen-guide</code>)</footer>
-
   <script>
-    function selectTab(id) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-      const target = document.getElementById(id);
-      if (target) target.classList.add('active');
+    function openPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+      const el = document.getElementById('page-' + id);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
     function filterCommands() {
       const q = document.getElementById('cmdFilter').value.toLowerCase();
