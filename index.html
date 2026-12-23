@@ -1,191 +1,214 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Vixen • Complete Official Guide | The Embassy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#04060d;--card:rgba(13,20,38,.76);--bd:rgba(148,163,184,.16);--cy:#38bdf8;--vi:#a78bfa;--em:#10b981;--am:#f59e0b;--tx:#f1f5f9;--mu:#94a3b8}
-    *{box-sizing:border-box}
-    body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(circle at 10% 10%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 90% 85%,rgba(167,139,250,.14),transparent 45%),var(--bg);padding:2rem 1rem 4rem;line-height:1.55}
-    .wrap{max-width:980px;margin:auto}
-    .hero{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:20px;padding:0;overflow:hidden;margin-bottom:1.5rem}
-    .hero-banner{width:100%;height:200px;background:linear-gradient(135deg,#0ea5e9,#6366f1);background-image:url('vixen-banner.png.jpg');background-size:cover;background-position:center;border-bottom:1px solid var(--bd)}
-    .hero-body{padding:0 2rem 2rem;position:relative}
-    .hero-pfp{width:102px;height:102px;border-radius:50%;object-fit:cover;border:4px solid #0b1222;margin-top:-51px;background:#0b1222;box-shadow:0 8px 24px rgba(0,0,0,.5)}
-    .badge{display:inline-flex;align-items:center;gap:.45rem;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.34);color:var(--cy);margin:.65rem 0 .6rem}
-    h1{margin:0 0 .5rem;font-size:clamp(1.85rem,4vw,2.5rem);background:linear-gradient(90deg,#fff,var(--cy),var(--vi));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em}
-    .lead{margin:0;color:var(--mu);max-width:72ch;font-size:.98rem}
-    .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-bottom:1.5rem}
-    .qcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1.15rem}
-    .qcard h3{margin:0 0 .4rem;font-size:.98rem;color:#fff}
-    .qcard p{margin:0;font-size:.86rem;color:var(--mu)}
-    .search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
-    input#q{flex:1 1 260px;background:rgba(7,11,22,.88);color:#fff;border:1px solid var(--bd);border-radius:12px;padding:.8rem 1rem;font-size:.94rem;outline:none}
-    input#q:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(56,189,248,.18)}
-    .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.1rem}
-    .tabs button{background:rgba(255,255,255,.04);color:var(--mu);border:1px solid var(--bd);padding:.55rem 1rem;border-radius:10px;font-weight:600;cursor:pointer;font-size:.85rem;transition:.15s}
-    .tabs button.active{background:linear-gradient(90deg,rgba(56,189,248,.22),rgba(167,139,250,.16));color:#fff;border-color:rgba(56,189,248,.42)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:.85rem}
-    .cmd{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:1rem 1.1rem;transition:.18s}
-    .cmd:hover{border-color:rgba(56,189,248,.38);transform:translateY(-2px)}
-    .cmd-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.45rem}
-    .cmd code{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.88rem;color:var(--cy);background:rgba(56,189,248,.1);padding:2px 8px;border-radius:6px}
-    .tag{font-size:.67rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);border:1px solid var(--bd);padding:2px 8px;border-radius:999px;white-space:nowrap}
-    .cmd p{margin:0;font-size:.84rem;color:var(--mu)}
-    .panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.4rem 1.5rem;margin-top:1.5rem}
-    .panel h2{margin:0 0 .7rem;font-size:1.2rem;color:#fff}
-    .panel p,.panel li{color:var(--mu);font-size:.9rem}
-    .steps{margin:0;padding-left:1.25rem;line-height:1.75}
-    .sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.85rem;margin-top:.6rem}
-    .sys{background:rgba(7,11,22,.6);border:1px solid var(--bd);border-radius:12px;padding:1rem}
-    .sys h4{margin:0 0 .35rem;font-size:.92rem;color:var(--cy)}
-    .sys p{margin:0;font-size:.83rem;color:var(--mu)}
-    code.inline{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#e2e8f0;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:5px}
-    footer{text-align:center;margin-top:2.8rem;font-size:.78rem;color:#64748b}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vixen Guide • The Embassy Command Deck</title>
+<style>
+  :root {
+    --bg: #07080c;
+    --crimson: #ff3b30;
+    --ember: #ff6b35;
+    --emerald: #2ecc71;
+    --text: #f3f5fa;
+    --muted: #98a2b3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(950px 520px at 12% -10%, rgba(255, 59, 48, 0.24), transparent 60%),
+      radial-gradient(750px 460px at 92% 8%, rgba(255, 107, 53, 0.18), transparent 60%),
+      linear-gradient(180deg, #06070a 0%, #0c0f17 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 36px 20px 72px;
+    overflow-x: hidden;
+  }
+  .grid-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 38%, transparent 90%);
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+  /* 3D Embossed Floating Window */
+  .win {
+    background: linear-gradient(145deg, #181c29 0%, #0e111a 100%);
+    border-radius: 20px;
+    padding: 26px;
+    border: 1px solid rgba(255,255,255,0.09);
+    box-shadow:
+      0 24px 48px rgba(0, 0, 0, 0.72),
+      0 8px 18px rgba(0, 0, 0, 0.55),
+      inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.16),
+      inset -3px -3px 8px rgba(0, 0, 0, 0.78);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .win:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255, 107, 53, 0.5);
+    box-shadow:
+      0 34px 66px rgba(0, 0, 0, 0.82),
+      0 0 32px rgba(255, 59, 48, 0.24),
+      inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.24),
+      inset -3px -3px 8px rgba(0, 0, 0, 0.82);
+  }
+  .win-bar {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 18px; padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4), 0 0 6px rgba(0,0,0,0.6);
+  }
+  .dot.r { background: var(--crimson); }
+  .dot.o { background: var(--ember); }
+  .dot.g { background: var(--emerald); }
+  .win-title {
+    margin-left: 8px; font-size: 12px; letter-spacing: 1.7px;
+    text-transform: uppercase; color: var(--muted); font-weight: 800;
+  }
+
+  /* Hero */
+  .hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px;
+    margin-bottom: 28px; padding: 32px 34px;
+    border-left: 4px solid var(--crimson);
+  }
+  .hero h1 {
+    font-size: clamp(30px, 4.5vw, 46px); font-weight: 900; letter-spacing: -0.6px;
+    background: linear-gradient(90deg, #fff 0%, #ffb59b 58%, var(--crimson) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p { color: var(--muted); margin-top: 8px; max-width: 640px; line-height: 1.6; font-size: 15px; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 11px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+    background: linear-gradient(145deg, #16241c, #0d1611);
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    color: #82f5b1;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.5), inset 1px 1px 0 rgba(255,255,255,0.14);
+  }
+  .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); }
+
+  /* Layout */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-bottom: 24px; }
+  .span-2 { grid-column: 1 / -1; margin-bottom: 24px; }
+
+  /* Embossed Chips */
+  .chip-list { display: flex; flex-direction: column; gap: 12px; }
+  .chip {
+    background: linear-gradient(145deg, #1d2233, #111521);
+    border-radius: 14px; padding: 13px 16px;
+    border: 1px solid rgba(255,255,255,0.07);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.5), inset 1px 1px 0 rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .chip strong { color: #fff; font-size: 14px; }
+  .chip small { color: var(--muted); font-size: 12.5px; display: block; margin-top: 3px; line-height: 1.4; }
+  .badge {
+    font-size: 10.5px; font-weight: 800; padding: 5px 10px; border-radius: 7px; white-space: nowrap;
+    background: rgba(255, 59, 48, 0.16); color: #ff8e85; border: 1px solid rgba(255, 59, 48, 0.38);
+    letter-spacing: 0.5px;
+  }
+  .badge.ok { background: rgba(46, 204, 113, 0.14); color: #82f5b1; border-color: rgba(46, 204, 113, 0.38); }
+  .badge.lock { background: rgba(255, 107, 53, 0.15); color: #ffae90; border-color: rgba(255, 107, 53, 0.4); }
+  code {
+    background: rgba(0,0,0,0.55); color: #ffa07a; padding: 2px 7px; border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+    border: 1px solid rgba(255,107,53,0.28);
+  }
+
+  /* Ladder Cards */
+  .ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+  .step {
+    background: linear-gradient(145deg, #1d2233, #111521);
+    border-radius: 14px; padding: 15px;
+    border-top: 3px solid var(--ember);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.55), inset 1px 1px 0 rgba(255,255,255,0.12);
+  }
+  .step .num { font-size: 10.5px; font-weight: 900; color: var(--ember); letter-spacing: 1.1px; }
+  .step .role { font-size: 14px; font-weight: 800; margin: 5px 0; color: #fff; }
+  .step .desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+  footer {
+    text-align: center; color: var(--muted); font-size: 12px; margin-top: 34px;
+    opacity: 0.78; letter-spacing: 0.4px;
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="hero-banner" aria-label="Vixen Banner"></div>
-      <div class="hero-body">
-        <img class="hero-pfp" src="vixen-pfp.png.png" alt="Vixen Profile Picture" />
-        <br />
-        <span class="badge">The Embassy • Official Public Guide</span>
-        <h1>Meet Vixen</h1>
-        <p class="lead">Vixen is the command & community bot that runs <b>The Embassy</b>—handling member dossiers, XP & credits, the 17-item perks shop, support tickets, events, LFG, security, and multi-platform live stream alerts. This page is read-only and safe to share with anyone in the server.</p>
-      </div>
-    </header>
-
-    <section class="quick">
-      <div class="qcard">
-        <h3>💬 Tag Her Anywhere</h3>
-        <p>Type <code class="inline">@Vixen</code> followed by your question (like <i>"@Vixen how do I earn credits?"</i> or <i>"@Vixen how do tickets work?"</i>) and she'll reply directly in chat.</p>
-      </div>
-      <div class="qcard">
-        <h3>⚡ Slash Commands (/)</h3>
-        <p>Type <code class="inline">/</code> in Discord to browse Vixen's live menu. <code class="inline"><required></code> must be filled in; <code class="inline">[optional]</code> is extra. Hit <code class="inline">Ctrl+R</code> if a new command isn't showing yet.</p>
-      </div>
-      <div class="qcard">
-        <h3>! Quick Triggers</h3>
-        <p>Type short commands like <code class="inline">!rules</code>, <code class="inline">!lfg</code>, or <code class="inline">!stream</code> for instant info embeds without opening any menus.</p>
-      </div>
-    </section>
-
-    <div class="search-row">
-      <input id="q" type="search" placeholder="Search commands, shop perks, or features (e.g. ticket, credits, dossier, roll, stream, vip)..." oninput="render()" />
+<div class="grid-bg"></div>
+<div class="wrap">
+  <div class="win hero">
+    <div>
+      <h1>VIXEN // COMMAND DECK</h1>
+      <p>Official field guide for The Embassy's AI gatekeeper — rank-up ladder, Visa Desk, Attaché roles, Black Market economy, and midnight auto-refresh cards.</p>
     </div>
-
-    <div class="tabs">
-      <button class="active" onclick="setCat('all',this)">All</button>
-      <button onclick="setCat('slash',this)">Slash (/)</button>
-      <button onclick="setCat('trigger',this)">Quick (!)</button>
-      <button onclick="setCat('shop',this)">Shop Perks (17)</button>
-    </div>
-
-    <div id="grid" class="grid"></div>
-
-    <section class="panel">
-      <h2>🎫 Support Desk (#the-consulate)</h2>
-      <ol class="steps">
-        <li>Head to the <b>#the-consulate</b> channel in Discord.</li>
-        <li>Click <b>Open a Ticket</b>—Vixen instantly spawns a private channel just for you and Embassy staff.</li>
-        <li>Drop your question, report, or clan/partnership inquiry.</li>
-        <li>Once everything is handled, click <b>Close Ticket</b> and Vixen automatically cleans up the channel.</li>
-      </ol>
-    </section>
-
-    <section class="panel">
-      <h2>🛡️ Core Systems Vixen Runs</h2>
-      <div class="sys-grid">
-        <div class="sys">
-          <h4>Economy, XP & Dossiers</h4>
-          <p>Chat and stay active to earn XP, Levels, and Credits. Member dossiers track gamer tags, invites, credits, and stats.</p>
-        </div>
-        <div class="sys">
-          <h4>Multi-Stream Live Alerts</h4>
-          <p>Vixen watches Twitch, YouTube, and TikTok LIVE and drops one alert embed with direct watch buttons for all three platforms.</p>
-        </div>
-        <div class="sys">
-          <h4>LFG, Events & Starboard</h4>
-          <p>Squad up in LFG, catch scheduled community nights with Events, and highlight the best server moments on the Starboard.</p>
-        </div>
-        <div class="sys">
-          <h4>Voice & Community Safety</h4>
-          <p>Automated welcome/leave tracking, voice controls, and round-the-clock server protection managed quietly behind the scenes by staff.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>The Embassy • Vixen Public Documentation (Static Read-Only Page)</footer>
+    <div class="status-pill"><span class="pulse"></span> vixen-guide • LIVE</div>
   </div>
 
-  <script>
-    const ITEMS = [
-      // Member-Facing Slash Commands (Public / Non-Admin)
-      {c:'slash', n:'/ping', t:'Status', d:'Check if Vixen is online and see her response latency.'},
-      {c:'slash', n:'/vixen', t:'Status', d:'Check Vixen ping, status, and current uptime.'},
-      {c:'slash', n:'/serverinfo', t:'Info', d:'Show live Embassy member, channel, role, and boost counts.'},
-      {c:'slash', n:'/userinfo [user]', t:'Info', d:'View account creation date and basic profile info.'},
-      {c:'slash', n:'/dossier [user]', t:'Profile', d:'View a member dossier with stats, rank, credits, and activity.'},
-      {c:'slash', n:'/rank [user]', t:'Economy', d:'Check your current XP, level, and server rank.'},
-      {c:'slash', n:'/shop', t:'Economy', d:'Browse the Embassy Credits Shop and available perks.'},
-      {c:'slash', n:'/events', t:'Events', d:'View upcoming Embassy community nights and scheduled events.'},
-      {c:'slash', n:'/coinflip', t:'Fun', d:'Flip a coin — Heads or Tails.'},
-      {c:'slash', n:'/roll [sides]', t:'Fun', d:'Roll a die from 2 to 1,000 sides (defaults to d6).'},
-      {c:'slash', n:'/8ball <question>', t:'Fun', d:'Ask the magic 8-ball a question for an instant answer.'},
+  <div class="win span-2">
+    <div class="win-bar"><span class="dot r"></span><span class="dot o"></span><span class="dot g"></span><span class="win-title">Application Rank Ladder (AI-Reviewed)</span></div>
+    <div class="ladder">
+      <div class="step"><div class="num">AUTO-JOIN</div><div class="role">Tourist Visa</div><div class="desc">Default entry role for every new arrival.</div></div>
+      <div class="step"><div class="num">STEP 01</div><div class="role">Green Card Holder</div><div class="desc">Official resident status for active members.</div></div>
+      <div class="step"><div class="num">STEP 02</div><div class="role">Embassy Operative</div><div class="desc">Trusted regular active in chat & VCs.</div></div>
+      <div class="step"><div class="num">STEP 03</div><div class="role">Contraband Kingpin</div><div class="desc">Black Market grinder & hype maker.</div></div>
+      <div class="step"><div class="num">STEP 04</div><div class="role">Diplomatic Immunity</div><div class="desc">Respected rep keeping comms chill.</div></div>
+      <div class="step"><div class="num">STEP 05</div><div class="role">Black Site Clearance</div><div class="desc">Core member helping grow the server.</div></div>
+      <div class="step"><div class="num">STEP 06</div><div class="role">State Media</div><div class="desc">Streamers & clippers repping live.</div></div>
+    </div>
+    <div style="margin-top:16px; font-size:12.5px; color:var(--muted);">
+      <span class="badge lock">LOCKED</span>   Protected clearance roles (<code>Secret Service</code>, <code>Chief of Staff</code>, <code>Vixen</code>, <code>Supreme Commander</code>) are exempt from all application logic.
+    </div>
+  </div>
 
-      // Quick !Triggers
-      {c:'trigger', n:'!rules', t:'Info', d:'Quick reminder of Embassy rules and Discord ToS.'},
-      {c:'trigger', n:'!lfg', t:'Squad', d:'Instructions for dropping your game, rank, and open slots in LFG.'},
-      {c:'trigger', n:'!socials', t:'Links', d:'Follow The Embassy crew on TikTok, Twitch, and YouTube.'},
-      {c:'trigger', n:'!stream', t:'Links', d:'Grab the links to watch live across TikTok, Twitch, and YouTube.'},
-      {c:'trigger', n:'!discord', t:'Links', d:'Share The Embassy invite with the squad.'},
-      {c:'trigger', n:'!ip', t:'Info', d:'Points you to pinned server details in announcements.'},
-      {c:'trigger', n:'!schedule', t:'Events', d:'Where to check upcoming Embassy nights and events.'},
-      {c:'trigger', n:'!roster', t:'Ranks', d:'Info on top grinders, levels, and the credits leaderboard.'},
-      {c:'trigger', n:'!ticket', t:'Support', d:'Points members to #the-consulate to open a private support ticket.'},
-      {c:'trigger', n:'!credits', t:'Economy', d:'Shows how to earn credits by chatting and spend them in the shop.'},
-      {c:'trigger', n:'!help', t:'Info', d:'Quick cheat sheet of everyday triggers and commands.'},
-      {c:'trigger', n:'!ping', t:'Status', d:'Confirms Vixen is online and watching The Embassy.'},
-      {c:'trigger', n:'!vixen', t:'Info', d:'Short overview of everything Vixen manages.'},
+  <div class="grid">
+    <div class="win">
+      <div class="win-bar"><span class="dot r"></span><span class="dot o"></span><span class="dot g"></span><span class="win-title">Dual-Layer Visa Desk</span></div>
+      <div class="chip-list">
+        <div class="chip"><div><strong><code>!visapanel</code></strong><small>Spawns the interactive Visa & Attaché Desk panel (ManageGuild only).</small></div><span class="badge ok">PANEL</span></div>
+        <div class="chip"><div><strong>Apply for Rank Up Button</strong><small>Role picker → reason dropdown → detailed 3-question AI modal. Strictly private (ephemeral).</small></div><span class="badge ok">PRIVATE</span></div>
+        <div class="chip"><div><strong><code>!apply</code></strong><small>Text command alternative for submitting rank applications.</small></div><span class="badge">TEXT</span></div>
+      </div>
+    </div>
 
-      // Full 17-Item Credits Shop
-      {c:'shop', n:'Nickname Bypass', t:'300 cr', d:'Unlock custom nickname permissions.'},
-      {c:'shop', n:'Pinned Message (24h)', t:'350 cr', d:'Get a message pinned for a full day.'},
-      {c:'shop', n:'Soundboard Access', t:'400 cr', d:'Unlock soundboard permissions in voice channels.'},
-      {c:'shop', n:'VIP Lounge Pass', t:'500 cr', d:'Unlock access to VIP lounge perks.'},
-      {c:'shop', n:'Voice Channel Move Perks', t:'600 cr', d:'Unlock voice channel move privileges.'},
-      {c:'shop', n:'Custom Role Color', t:'750 cr', d:'Choose a custom color for your Embassy role.'},
-      {c:'shop', n:'Squad Captain Tag', t:'800 cr', d:'Rep the Squad Captain badge.'},
-      {c:'shop', n:'Streamer Shoutout', t:'900 cr', d:'Get a featured shoutout from the Embassy crew.'},
-      {c:'shop', n:'Double XP (24h)', t:'1,000 cr', d:'Boost your XP gain for 24 hours.'},
-      {c:'shop', n:'Tournament Buy-In Pass', t:'1,100 cr', d:'Covers entry into an Embassy tournament.'},
-      {c:'shop', n:'Event Priority Slot', t:'1,200 cr', d:'Lock in priority access for limited-slot community nights.'},
-      {c:'shop', n:'Custom Emoji Slot', t:'1,500 cr', d:'Add a custom emoji to The Embassy.'},
-      {c:'shop', n:'Server Banner Vote', t:'1,800 cr', d:'Get voting say on the server banner.'},
-      {c:'shop', n:'Strike Forgiveness Token', t:'2,000 cr', d:'Redeem to remove a strike from your dossier.'},
-      {c:'shop', n:'Private VC (7 Days)', t:'2,200 cr', d:'Your own private voice channel for a full week.'},
-      {c:'shop', n:'Embassy Legend Tag', t:'2,500 cr', d:'Flex the Embassy Legend role.'},
-      {c:'shop', n:'Embassy OG Flair', t:'3,000 cr', d:'Show off the rare Embassy OG badge.'}
-    ];
-    let cat = 'all';
-    function setCat(c, el) {
-      cat = c;
-      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      render();
-    }
-    function render() {
-      const q = (document.getElementById('q').value || '').toLowerCase().trim();
-      const rows = ITEMS.filter(x => (cat === 'all' || x.c === cat) && (!q || (x.n + ' ' + x.t + ' ' + x.d).toLowerCase().includes(q)));
-      document.getElementById('grid').innerHTML = rows.length
-        ? rows.map(x => `<div class="cmd"><div class="cmd-head"><code>${x.n}</code><span class="tag">${x.t}</span></div><p>${x.d}</p></div>`).join('')
-        : `<p style="color:var(--mu)">No matches for "${q}".</p>`;
-    }
-    render();
-  </script>
+    <div class="win">
+      <div class="win-bar"><span class="dot r"></span><span class="dot o"></span><span class="dot g"></span><span class="win-title">Attaché Sector Roles</span></div>
+      <div class="chip-list">
+        <div class="chip"><div><strong>Aerial Attaché</strong><small>Rocket League pings & squad finder</small></div><span class="badge ok">TOGGLE</span></div>
+        <div class="chip"><div><strong>Street Attaché</strong><small>GTA V FiveM / CityLife RP pings</small></div><span class="badge ok">TOGGLE</span></div>
+        <div class="chip"><div><strong>SWAT Attaché</strong><small>Apex Legends & shooter squad pings</small></div><span class="badge ok">TOGGLE</span></div>
+        <div class="chip"><div><strong>Imports Attaché</strong><small>Forza Horizon, BeamNG & sim games</small></div><span class="badge ok">TOGGLE</span></div>
+        <div class="chip"><div><strong>Propaganda Subscriber</strong><small>Stream, TikTok & server live alerts</small></div><span class="badge ok">TOGGLE</span></div>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="win-bar"><span class="dot r"></span><span class="dot o"></span><span class="dot g"></span><span class="win-title">Black Market & Economy</span></div>
+      <div class="chip-list">
+        <div class="chip"><div><strong><code>!heist</code> & <code>!coinflip</code></strong><small>All gambling, heists, and economy runs live strictly in <code>#black-market</code>.</small></div><span class="badge">GAMES</span></div>
+        <div class="chip"><div><strong>20-Item Shop</strong><small>Slow credit grind — rare gear counts toward <strong>Contraband Kingpin</strong>.</small></div><span class="badge lock">GRIND</span></div>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="win-bar"><span class="dot r"></span><span class="dot o"></span><span class="dot g"></span><span class="win-title">Vixen AI Tools & Midnight Refresh</span></div>
+      <div class="chip-list">
+        <div class="chip"><div><strong><code>post_embed</code></strong><small>Posts & pins styled cards, deleting & reposting ONLY the card at 00:00 EST.</small></div><span class="badge ok">AUTO</span></div>
+        <div class="chip"><div><strong><code>send_message</code> & <code>pin_message</code></strong><small>Direct channel dispatches and pin control from <code>#red-phone</code>.</small></div><span class="badge ok">LIVE</span></div>
+        <div class="chip"><div><strong><code>!reset</code></strong><small>Clears Vixen's <code>#red-phone</code> context so new tools register cleanly.</small></div><span class="badge">ADMIN</span></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>The Embassy • Vixen Guide • 3D Embossed Command Deck</footer>
+</div>
 </body>
 </html>
