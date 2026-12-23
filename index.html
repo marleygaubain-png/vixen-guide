@@ -10,8 +10,11 @@
     *{box-sizing:border-box}
     body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(circle at 10% 10%,rgba(56,189,248,.14),transparent 42%),radial-gradient(circle at 90% 85%,rgba(167,139,250,.14),transparent 45%),var(--bg);padding:2rem 1rem 4rem;line-height:1.55}
     .wrap{max-width:980px;margin:auto}
-    .hero{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:20px;padding:2.2rem 2rem;margin-bottom:1.5rem}
-    .badge{display:inline-flex;align-items:center;gap:.45rem;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.34);color:var(--cy);margin-bottom:.8rem}
+    .hero{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:20px;padding:0;overflow:hidden;margin-bottom:1.5rem}
+    .hero-banner{width:100%;height:200px;background:linear-gradient(135deg,#0ea5e9,#6366f1);background-image:url('vixen-banner.png');background-size:cover;background-position:center;border-bottom:1px solid var(--bd)}
+    .hero-body{padding:0 2rem 2rem;position:relative}
+    .hero-pfp{width:102px;height:102px;border-radius:50%;object-fit:cover;border:4px solid #0b1222;margin-top:-51px;background:#0b1222;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+    .badge{display:inline-flex;align-items:center;gap:.45rem;padding:4px 12px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.34);color:var(--cy);margin:.65rem 0 .6rem}
     h1{margin:0 0 .5rem;font-size:clamp(1.85rem,4vw,2.5rem);background:linear-gradient(90deg,#fff,var(--cy),var(--vi));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-.02em}
     .lead{margin:0;color:var(--mu);max-width:72ch;font-size:.98rem}
     .quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem;margin-bottom:1.5rem}
@@ -46,9 +49,14 @@
 <body>
   <div class="wrap">
     <header class="hero">
-      <span class="badge">The Embassy • Official Public Guide</span>
-      <h1>Meet Vixen</h1>
-      <p class="lead">Vixen is the command & community bot that runs <b>The Embassy</b>—handling member dossiers, XP & credits, the 17-item perks shop, support tickets, events, LFG, security, and multi-platform live stream alerts. This page is 100% read-only and safe to share with anyone in the server.</p>
+      <div class="hero-banner" aria-label="Vixen Banner"></div>
+      <div class="hero-body">
+        <img class="hero-pfp" src="vixen-pfp.png" alt="Vixen Profile Picture" />
+        <br />
+        <span class="badge">The Embassy • Official Public Guide</span>
+        <h1>Meet Vixen</h1>
+        <p class="lead">Vixen is the command & community bot that runs <b>The Embassy</b>—handling member dossiers, XP & credits, the 17-item perks shop, support tickets, events, LFG, security, and multi-platform live stream alerts. This page is read-only and safe to share with anyone in the server.</p>
+      </div>
     </header>
 
     <section class="quick">
@@ -67,7 +75,7 @@
     </section>
 
     <div class="search-row">
-      <input id="q" type="search" placeholder="Search commands, shop perks, or features (e.g. ticket, credits, roll, stream, vip)..." oninput="render()" />
+      <input id="q" type="search" placeholder="Search commands, shop perks, or features (e.g. ticket, credits, dossier, roll, stream, vip)..." oninput="render()" />
     </div>
 
     <div class="tabs">
@@ -94,19 +102,19 @@
       <div class="sys-grid">
         <div class="sys">
           <h4>Economy, XP & Dossiers</h4>
-          <p>Chat and stay active to earn XP, Levels, and Credits. Member dossiers track gamer tags, invites, credits, and notes.</p>
+          <p>Chat and stay active to earn XP, Levels, and Credits. Member dossiers track gamer tags, invites, credits, and stats.</p>
         </div>
         <div class="sys">
           <h4>Multi-Stream Live Alerts</h4>
           <p>Vixen watches Twitch, YouTube, and TikTok LIVE and drops one alert embed with direct watch buttons for all three platforms.</p>
         </div>
         <div class="sys">
-          <h4>Border Patrol & DEFCON</h4>
-          <p>Protects The Embassy with automated join/leave/delete logs, anti-raid DEFCON levels (<code class="inline">NORMAL</code> / <code class="inline">ELEVATED</code> / <code class="inline">LOCKDOWN</code>), and moderation tools.</p>
-        </div>
-        <div class="sys">
           <h4>LFG, Events & Starboard</h4>
           <p>Squad up in LFG, catch scheduled community nights with Events, and highlight the best server moments on the Starboard.</p>
+        </div>
+        <div class="sys">
+          <h4>Voice & Community Safety</h4>
+          <p>Automated welcome/leave tracking, voice controls, and round-the-clock server protection managed quietly behind the scenes by staff.</p>
         </div>
       </div>
     </section>
@@ -116,13 +124,18 @@
 
   <script>
     const ITEMS = [
-      // Slash Commands
+      // Member-Facing Slash Commands (Public / Non-Admin)
+      {c:'slash', n:'/ping', t:'Status', d:'Check if Vixen is online and see her response latency.'},
+      {c:'slash', n:'/vixen', t:'Status', d:'Check Vixen ping, status, and current uptime.'},
+      {c:'slash', n:'/serverinfo', t:'Info', d:'Show live Embassy member, channel, role, and boost counts.'},
+      {c:'slash', n:'/userinfo [user]', t:'Info', d:'View account creation date and basic profile info.'},
+      {c:'slash', n:'/dossier [user]', t:'Profile', d:'View a member dossier with stats, rank, credits, and activity.'},
+      {c:'slash', n:'/rank [user]', t:'Economy', d:'Check your current XP, level, and server rank.'},
+      {c:'slash', n:'/shop', t:'Economy', d:'Browse the Embassy Credits Shop and available perks.'},
+      {c:'slash', n:'/events', t:'Events', d:'View upcoming Embassy community nights and scheduled events.'},
       {c:'slash', n:'/coinflip', t:'Fun', d:'Flip a coin — Heads or Tails.'},
       {c:'slash', n:'/roll [sides]', t:'Fun', d:'Roll a die from 2 to 1,000 sides (defaults to d6).'},
       {c:'slash', n:'/8ball <question>', t:'Fun', d:'Ask the magic 8-ball a question for an instant answer.'},
-      {c:'slash', n:'/serverinfo', t:'Info', d:'Show live Embassy member, channel, role, and boost counts.'},
-      {c:'slash', n:'/userinfo [user]', t:'Info', d:'View account creation date and basic profile info.'},
-      {c:'slash', n:'/vixen', t:'Status', d:'Check Vixen ping, status, and current uptime.'},
 
       // Quick !Triggers
       {c:'trigger', n:'!rules', t:'Info', d:'Quick reminder of Embassy rules and Discord ToS.'},
@@ -134,7 +147,6 @@
       {c:'trigger', n:'!schedule', t:'Events', d:'Where to check upcoming Embassy nights and events.'},
       {c:'trigger', n:'!roster', t:'Ranks', d:'Info on top grinders, levels, and the credits leaderboard.'},
       {c:'trigger', n:'!ticket', t:'Support', d:'Points members to #the-consulate to open a private support ticket.'},
-      {c:'trigger', n:'!defcon', t:'Security', d:'Explains how DEFCON protects the server during raids.'},
       {c:'trigger', n:'!credits', t:'Economy', d:'Shows how to earn credits by chatting and spend them in the shop.'},
       {c:'trigger', n:'!help', t:'Info', d:'Quick cheat sheet of everyday triggers and commands.'},
       {c:'trigger', n:'!ping', t:'Status', d:'Confirms Vixen is online and watching The Embassy.'},
