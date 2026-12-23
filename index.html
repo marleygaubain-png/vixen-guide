@@ -163,7 +163,7 @@
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
     gap: 20px;
   }
   .card {
@@ -239,11 +239,11 @@
           <div class="hero-kicker">Powered by Gemini Neon • Discord.js v14</div>
           <h1>Take Your Server to the <span>Next Level</span></h1>
           <p>
-            Meet <strong>Vixen</strong> — an autonomous AI Discord operative built for real conversations, sharp roasts, private AI-reviewed Visa applications, Black Market economy runs, a SQLite-backed Credits Shop, midnight auto-refresh cards, and natural-language server administration.
+            Meet <strong>Vixen</strong> — an autonomous AI Discord operative built for real conversations, sharp roasts, private AI-reviewed Visa applications, Black Market economy runs, a 20-item Credits Shop, midnight auto-refresh cards, and natural-language server administration.
           </p>
           <div class="hero-actions">
             <button type="button" class="btn-primary" data-page="commands">View All Commands</button>
-            <button type="button" class="btn-secondary" data-page="shop">Browse Credits Shop</button>
+            <button type="button" class="btn-secondary" data-page="shop">Browse 20-Item Shop</button>
           </div>
         </div>
         <div class="mascot-stage">
@@ -283,10 +283,10 @@
         <span class="pill crown">UP TO SUPREME LEADER</span>
       </div>
 
-      <input type="text" class="search" id="cmdFilter" placeholder="Search commands, tools, or roles (e.g. heist, visapanel, shop, Secret Service, Supreme Leader)..." />
+      <input type="text" class="search" id="cmdFilter" placeholder="Search commands, tools, or roles (e.g. shop20, supply, bounty, visapanel, Supreme Leader)..." />
 
       <div class="filter-row">
-        <button type="button" class="filter-chip active" data-tier="all">All (26)</button>
+        <button type="button" class="filter-chip active" data-tier="all">All</button>
         <button type="button" class="filter-chip" data-tier="member">Members / Tourist Visa</button>
         <button type="button" class="filter-chip" data-tier="staff">Secret Service / Staff</button>
         <button type="button" class="filter-chip" data-tier="chief">Chief of Staff</button>
@@ -297,27 +297,23 @@
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3><code>!apply</code></h3><p>Text-command fallback to submit a rank-up application in chat.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Visa Desk Button & Modals</h3><p>Private 2-step dropdown + 3-question Gemini Neon application flow.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Attaché Role Toggles</h3><p>Self-assign/remove Aerial, Street, SWAT, Imports, and Propaganda Subscriber.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
-        <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!heist</code></h3><p>Launch a crew credit heist inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members (Contraband Kingpin flexes rare gear)</div></div>
-        <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!coinflip</code></h3><p>50/50 credit wager inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members</div></div>
-        <div class="card cmd-card" data-tier="member"><span class="pill gold">SHOP</span><h3><code>!shop</code> & Buy</h3><p>Browse <code>shop_items</code> ordered by price ASC and redeem using <code>dossiers.credits</code>.</p><div class="role-gate">Limited to: Tourist Visa & above (#black-market)</div></div>
-        <div class="card cmd-card" data-tier="member"><span class="pill ok">SLASH</span><h3>Expand Pack Slash Suite</h3><p>Synced utility/economy slash commands from <code>expand_pack.js</code>.</p><div class="role-gate">Limited to: Server members (per-command Discord perms)</div></div>
+        <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!shop20</code></h3><p>Displays all 20 Embassy Black Market items with prices and descriptions.</p><div class="role-gate">Limited to: #black-market members</div></div>
+        <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!supply</code> & <code>!bounty</code></h3><p>Supply crate runs and credit bounties on friends inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members</div></div>
+        <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!heist</code> & <code>!coinflip</code></h3><p>Crew heists and 50/50 credit flips strictly inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members</div></div>
+        <div class="card cmd-card" data-tier="member"><span class="pill ok">SLASH</span><h3>Expand Pack Slash Suite</h3><p><code>/coinflip</code>, <code>/roll</code>, <code>/8ball</code>, <code>/serverinfo</code>, <code>/userinfo</code>, and <code>/vixen</code>.</p><div class="role-gate">Limited to: Server members</div></div>
 
         <div class="card cmd-card" data-tier="staff"><span class="pill">STAFF</span><h3><code>!visapanel</code></h3><p>Spawns the permanent Visa & Attaché Desk panel.</p><div class="role-gate">Limited to: Secret Service & above (ManageGuild)</div></div>
-        <div class="card cmd-card" data-tier="staff"><span class="pill">STAFF</span><h3><code>!shop add / remove</code></h3><p><code>!shop add [price] [@role|none] [name]</code> and <code>!shop remove [id]</code> to stock or delete rewards.</p><div class="role-gate">Limited to: Secret Service & above (Manage Roles)</div></div>
+        <div class="card cmd-card" data-tier="staff"><span class="pill">STAFF</span><h3><code>!shop add / remove</code></h3><p><code>!shop add [price] [@role|none] [name]</code> and <code>!shop remove [id]</code>.</p><div class="role-gate">Limited to: Secret Service & above (Manage Roles)</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>post_embed</code></h3><p>Posts, pins, and registers a card for 00:00 EST midnight refresh.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>send_message</code></h3><p>Sends a plain-text message to a text channel (optional pin).</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>pin_message</code></h3><p>Pins an existing message in a text channel by message ID.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
-        <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>assign_role</code></h3><p>Grants an eligible role to a server member.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above (below ceiling)</div></div>
-        <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>remove_role</code></h3><p>Removes an eligible role from a server member.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above (below ceiling)</div></div>
+        <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>assign_role</code> & <code>remove_role</code></h3><p>Grants or removes eligible roles below the clearance ceiling.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>propose_moderation</code></h3><p>Drafts moderation actions for staff approval.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
 
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">COMMAND</span><h3><code>!reset</code></h3><p>Clears Vixen's <code>#red-phone</code> Gemini Neon context buffer.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
-        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>create_channel</code></h3><p>Creates text, voice, or category channels.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
-        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>rename_channel</code></h3><p>Renames existing channels cleanly.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
-        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>move_channel</code></h3><p>Moves channels across categories.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
+        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>create_channel</code>, <code>rename_channel</code>, <code>move_channel</code></h3><p>Creates, renames, and moves channels across categories.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>reorder_category</code></h3><p>Reorders category positions in the guild.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
-        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>create_role</code> & <code>rename_role</code></h3><p>Creates or renames roles on demand.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
-        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>set_channel_overwrite</code></h3><p>Updates channel permission overwrites.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
+        <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>create_role</code>, <code>rename_role</code>, <code>set_channel_overwrite</code></h3><p>Manages roles and per-channel permission overwrites.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
 
         <div class="card cmd-card" data-tier="supreme"><span class="pill crown">SUPREME</span><h3><code>delete_channel</code></h3><p>Permanently deletes a channel or category.</p><div class="role-gate">Limited to: Supreme Commander (Supreme Leader)</div></div>
         <div class="card cmd-card" data-tier="supreme"><span class="pill crown">SUPREME</span><h3><code>delete_role</code> & <code>reorder_role</code></h3><p>Deletes roles or alters role hierarchy positions.</p><div class="role-gate">Limited to: Supreme Commander (Supreme Leader)</div></div>
@@ -359,7 +355,7 @@
         <span class="pill gold">BLACK MARKET</span>
       </div>
       <div class="cards">
-        <div class="card"><span class="pill gold">ECONOMY</span><h3>#black-market Isolation</h3><p>All gambling, heists, coinflips, and shop runs stay strictly inside <code>#black-market</code>. Rare gear flexes boost Kingpin apps.</p></div>
+        <div class="card"><span class="pill gold">ECONOMY</span><h3>#black-market Isolation</h3><p><code>!shop20</code>, <code>!supply</code>, <code>!coinflip</code>, <code>!heist</code>, and <code>!bounty</code> stay strictly inside <code>#black-market</code>.</p></div>
         <div class="card"><span class="pill ok">AERIAL</span><h3>Aerial Attaché</h3><p>Rocket League squad finder, ranked lobbies, and clip alerts.</p></div>
         <div class="card"><span class="pill ok">STREET</span><h3>Street Attaché</h3><p>GTA V FiveM / CityLife RP sessions and crew meetups.</p></div>
         <div class="card"><span class="pill ok">SWAT</span><h3>SWAT Attaché</h3><p>Apex Legends and competitive shooter squad pings.</p></div>
@@ -373,47 +369,64 @@
     <div class="subpage">
       <div class="subpage-head">
         <div>
-          <h2>Credits Shop & Rewards</h2>
-          <p>SQLite-backed <code>shop_items</code> inventory + <code>MORE_SHOP</code> seed pack — how to earn, buy, and stock rewards.</p>
+          <h2>The Embassy Black Market Shop (20 Items)</h2>
+          <p>Full <code>SHOP_20</code> catalog from <code>embassy_games.js</code> + <code>MORE_SHOP</code> expansion perks seeded by <code>expand_pack.js</code>.</p>
         </div>
-        <span class="pill gold">SHOP_ITEMS DB</span>
+        <span class="pill gold">20 ITEMS • !SHOP20</span>
       </div>
 
       <div class="cards" style="margin-bottom:28px;">
         <div class="card">
           <span class="pill ok">HOW TO EARN</span>
-          <h3>Grind Dossier Credits</h3>
-          <p>Earn credits by staying active and chatting, stacking XP/levels, and running <code>#black-market</code> economy & heist loops (stored in <code>dossiers.credits</code>).</p>
+          <h3>Grind Credits</h3>
+          <p>Stay active in chat and VC, stack XP/levels, and run <code>!heist</code>, <code>!coinflip</code>, and <code>!bounty</code> inside <code>#black-market</code>.</p>
         </div>
         <div class="card">
           <span class="pill gold">HOW TO REDEEM</span>
-          <h3>Buy from Credits Shop</h3>
-          <p>Browse the live shop list, confirm you have enough credits (otherwise Vixen hits you with <code>Broke alert 💀</code>), and redeem to trigger the <code>🔒Bought</code> receipt — optional role perks attach via <code>role_id</code>.</p>
+          <h3>Shop & Redeem in #black-market</h3>
+          <p>Run <code>!shop20</code> to inspect all 20 tiers, check your credit balance, and redeem rewards inside <code>#black-market</code>. Rare perks help when applying for <strong>Contraband Kingpin</strong>.</p>
         </div>
         <div class="card">
-          <span class="pill">STAFF / ADMIN</span>
-          <h3>Stock & Remove Items</h3>
-          <p>Members with <strong>Manage Roles</strong> can add or remove items via <code>!shop add [price] [@role|none] [name]</code>, <code>!shop remove [id]</code>, or the port 3000 Web Portal Shop Manager.</p>
+          <span class="pill">EXPANSION PACK</span>
+          <h3>MORE_SHOP Seeded Extras</h3>
+          <p><code>expand_pack.js</code> also seeds 10 extra perks into SQLite <code>shop_items</code>: Custom Emoji Slot (1,500), Voice Channel Move Perks (600), Server Banner Vote (1,800), Pinned Message 24h (350), Streamer Shoutout (900), Tournament Buy-In Pass (1,100), Strike Forgiveness Token (2,000), Squad Captain Tag (800), Embassy OG Flair (3,000), and Private VC 7 Days (2,200).</p>
         </div>
       </div>
 
-      <input type="text" class="search" id="shopFilter" placeholder="Search confirmed items, perks, or tiers (e.g. Passport, Espresso, Bounty, MORE_SHOP)..." />
+      <input type="text" class="search" id="shopFilter" placeholder="Search all 20 shop items (e.g. Lockpick, Bronze, Immunity, Syndicate, Vault)..." />
 
       <div class="filter-row">
-        <button type="button" class="filter-chip active" data-shop="all">All</button>
-        <button type="button" class="filter-chip" data-shop="confirmed">Confirmed Seed Items (5)</button>
-        <button type="button" class="filter-chip" data-shop="dynamic">MORE_SHOP & Custom Slots</button>
+        <button type="button" class="filter-chip active" data-shop="all">All (20)</button>
+        <button type="button" class="filter-chip" data-shop="starter">Starter (250–750)</button>
+        <button type="button" class="filter-chip" data-shop="mid">Mid-Tier (900–2,500)</button>
+        <button type="button" class="filter-chip" data-shop="high">High Roller (3,000–8,000)</button>
+        <button type="button" class="filter-chip" data-shop="elite">Kingpin / Elite (10,000–50,000)</button>
       </div>
 
       <div class="cards" id="shopCards">
-        <div class="card shop-card" data-shop="confirmed"><span class="pill ok">#1 • SEEDED</span><h3>Supply Drop Voucher</h3><p>Instant -750 Credit gamble crate.</p><div class="role-gate">Price: 250 Credits • Source: embassy_games.js</div></div>
-        <div class="card shop-card" data-shop="confirmed"><span class="pill ok">#2 • SEEDED</span><h3>Smoked Passport</h3><p>Change your nickname for 24h.</p><div class="role-gate">Price: 400 Credits • Source: embassy_games.js</div></div>
-        <div class="card shop-card" data-shop="confirmed"><span class="pill ok">#3 • SEEDED</span><h3>Embassy Espresso</h3><p>2x XP boost for 30 min.</p><div class="role-gate">Price: 500 Credits • Source: embassy_games.js</div></div>
-        <div class="card shop-card" data-shop="confirmed"><span class="pill ok">#4 • SEEDED</span><h3>Hype Horn</h3><p>Custom Vixen shoutout in courtyard.</p><div class="role-gate">Price: 600 Credits • Source: embassy_games.js</div></div>
-        <div class="card shop-card" data-shop="confirmed"><span class="pill ok">#5 • SEEDED</span><h3>Bounty License</h3><p>Place Credit bounties on friends.</p><div class="role-gate">Price: 750 Credits • Source: embassy_games.js</div></div>
+        <div class="card shop-card" data-shop="starter"><span class="pill ok">#1 • STARTER</span><h3>Supply Drop Voucher</h3><p>Instant 500-750 Credit gamble crate</p><div class="role-gate">250 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="starter"><span class="pill ok">#2 • STARTER</span><h3>Smoked Passport</h3><p>Change your nickname for 24h</p><div class="role-gate">400 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="starter"><span class="pill ok">#3 • STARTER</span><h3>Embassy Espresso</h3><p>2x XP boost for 30 min</p><div class="role-gate">500 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="starter"><span class="pill ok">#4 • STARTER</span><h3>Hype Horn</h3><p>Custom Vixen shoutout in courtyard</p><div class="role-gate">600 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="starter"><span class="pill ok">#5 • STARTER</span><h3>Bounty License</h3><p>Place Credit bounties on friends</p><div class="role-gate">750 cr • #black-market</div></div>
 
-        <div class="card shop-card" data-shop="dynamic"><span class="pill gold">MORE_SHOP</span><h3>Expanded Catalog Perks</h3><p>Additional items seeded on init by <code>expand_pack.js</code> into <code>shop_items</code> (<code>role_id = NULL</code> unless linked).</p><div class="role-gate">Price: Varies by guild DB • Syncs on startup</div></div>
-        <div class="card shop-card" data-shop="dynamic"><span class="pill">ROLE PERKS</span><h3>Role-Linked Shop Rewards</h3><p>Custom items stocked with <code>@role</code> to grant role entitlements on purchase (note: <code>update_about_vixen.js</code> cites 17 shop perks).</p><div class="role-gate">Price: Set via !shop add [price] [@role|none] [name]</div></div>
+        <div class="card shop-card" data-shop="mid"><span class="pill gold">#6 • MID-TIER</span><h3>Contraband Lockpick</h3><p>+15% odds on your next !heist</p><div class="role-gate">900 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="mid"><span class="pill gold">#7 • MID-TIER</span><h3>On-Air Pass</h3><p>Priority ping when going live</p><div class="role-gate">1,000 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="mid"><span class="pill gold">#8 • MID-TIER</span><h3>Custom Color (Bronze)</h3><p>Bronze vanity role color</p><div class="role-gate">1,500 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="mid"><span class="pill gold">#9 • MID-TIER</span><h3>Double-Down Chip</h3><p>Save 50% on a lost !coinflip</p><div class="role-gate">1,800 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="mid"><span class="pill gold">#10 • MID-TIER</span><h3>Black Market VIP</h3><p>Early #contraband flash drop pings</p><div class="role-gate">2,200 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="mid"><span class="pill gold">#11 • MID-TIER</span><h3>XP Overclock</h3><p>2x XP boost for 2 hours</p><div class="role-gate">2,500 cr • #black-market</div></div>
+
+        <div class="card shop-card" data-shop="high"><span class="pill">#12 • HIGH ROLLER</span><h3>Heist Mastermind</h3><p>Half heist cooldown + bigger cut</p><div class="role-gate">3,000 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="high"><span class="pill">#13 • HIGH ROLLER</span><h3>Nickname Hijack</h3><p>Rename a friend for 12 hours</p><div class="role-gate">3,500 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="high"><span class="pill">#14 • HIGH ROLLER</span><h3>Custom Color (Gold)</h3><p>Metallic gold vanity role</p><div class="role-gate">5,000 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="high"><span class="pill">#15 • HIGH ROLLER</span><h3>Safe-House Key</h3><p>Temp private squad VC</p><div class="role-gate">6,500 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="high"><span class="pill">#16 • HIGH ROLLER</span><h3>Diplomatic Immunity</h3><p>1-time timeout/Holding Cell shield</p><div class="role-gate">8,000 cr • #black-market</div></div>
+
+        <div class="card shop-card" data-shop="elite"><span class="pill crown">#17 • ELITE</span><h3>Shadow Agent</h3><p>VIP lounge access</p><div class="role-gate">10,000 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="elite"><span class="pill crown">#18 • ELITE</span><h3>Embassy Legend</h3><p>Hoisted prestige rank</p><div class="role-gate">15,000 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="elite"><span class="pill crown">#19 • ELITE</span><h3>The Syndicate Ring</h3><p>High-roller badge + 10% shop off</p><div class="role-gate">25,000 cr • #black-market</div></div>
+        <div class="card shop-card" data-shop="elite"><span class="pill crown">#20 • ELITE</span><h3>Ambassador's Vault</h3><p>Ultimate flex + custom emoji/sound</p><div class="role-gate">50,000 cr • #black-market</div></div>
       </div>
     </div>
   </section>
@@ -446,7 +459,7 @@
         <span class="pill ok">READY</span>
       </div>
       <div class="cards">
-        <div class="card"><span class="pill">STACK</span><h3>Full Runtime Package</h3><p>Node.js / Discord.js v14, Gemini Neon integration, SQLite economy, shop & leveling, port 3000 dashboard & backups, and TikTok/live watchers.</p></div>
+        <div class="card"><span class="pill">STACK</span><h3>Full Runtime Package</h3><p>Node.js / Discord.js v14, Gemini Neon integration, SQLite economy, 20-item shop & leveling, port 3000 dashboard & backups, and TikTok/live watchers.</p></div>
         <div class="card"><span class="pill ok">ONBOARDING</span><h3>Launch Sequence</h3><p>Provision credentials, map protected clearance ceiling roles up to Supreme Leader, spawn <code>!visapanel</code>, and run <code>!reset</code> inside <code>#red-phone</code>.</p></div>
       </div>
     </div>
