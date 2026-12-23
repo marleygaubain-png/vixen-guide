@@ -26,7 +26,6 @@
     overflow-x: hidden;
   }
 
-  /* Topbar with embossed page tabs */
   .topbar {
     position: sticky; top: 0; z-index: 50;
     backdrop-filter: blur(14px);
@@ -53,7 +52,6 @@
     box-shadow: 0 0 14px rgba(201, 37, 37, 0.45);
   }
 
-  /* Embossed top tabs */
   .top-tabs {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     flex: 1 1 auto; justify-content: flex-end;
@@ -74,12 +72,10 @@
     box-shadow: 0 8px 20px rgba(201,37,37,0.42), inset 1px 1px 0 rgba(255,255,255,0.26);
   }
 
-  /* Standalone Pages */
   .page { display: none; min-height: calc(100dvh - 74px); }
   .page.active { display: block; animation: pageIn .2s ease; }
   @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Full-bleed Hero (Home page only) */
   .hero {
     min-height: calc(100dvh - 74px);
     display: flex; align-items: center;
@@ -144,7 +140,6 @@
   .mascot-sticker:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02); }
   .mascot-sticker img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; display: block; }
 
-  /* Dedicated Sub-Pages */
   .subpage {
     width: min(1560px, 94vw);
     margin: 0 auto;
@@ -217,7 +212,6 @@
 </head>
 <body>
 
-  <!-- TOPBAR WITH EMBOSSED PAGE TABS (NO ADD TO DISCORD BUTTON) -->
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand" onclick="openPage('home')">
@@ -237,7 +231,6 @@
     </div>
   </header>
 
-  <!-- PAGE 1: HOME -->
   <section id="page-home" class="page active">
     <div class="hero">
       <div class="hero-inner">
@@ -261,7 +254,6 @@
     </div>
   </section>
 
-  <!-- PAGE 2: FEATURES -->
   <section id="page-features" class="page">
     <div class="subpage">
       <div class="subpage-head">
@@ -280,7 +272,6 @@
     </div>
   </section>
 
-  <!-- PAGE 3: COMMANDS (EVERY SINGLE COMMAND + ROLE GATE UP TO SUPREME LEADER) -->
   <section id="page-commands" class="page">
     <div class="subpage">
       <div class="subpage-head">
@@ -302,7 +293,6 @@
       </div>
 
       <div class="cards" id="cmdCards">
-        <!-- Member / Market / Visa -->
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3><code>!apply</code></h3><p>Text-command fallback to submit a rank-up application in chat.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Visa Desk Button & Modals</h3><p>Private 2-step dropdown + 3-question Gemini Neon application flow.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Attaché Role Toggles</h3><p>Self-assign/remove Aerial, Street, SWAT, Imports, and Propaganda Subscriber.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
@@ -310,7 +300,6 @@
         <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!coinflip</code></h3><p>50/50 credit wager inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill ok">SLASH</span><h3>Expand Pack Slash Suite</h3><p>Synced utility/economy slash commands from <code>expand_pack.js</code>.</p><div class="role-gate">Limited to: Server members (per-command Discord perms)</div></div>
 
-        <!-- Secret Service / Staff -->
         <div class="card cmd-card" data-tier="staff"><span class="pill">STAFF</span><h3><code>!visapanel</code></h3><p>Spawns the permanent Visa & Attaché Desk panel.</p><div class="role-gate">Limited to: Secret Service & above (ManageGuild)</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>post_embed</code></h3><p>Posts, pins, and registers a card for 00:00 EST midnight refresh.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>send_message</code></h3><p>Sends a plain-text message to a text channel (optional pin).</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
@@ -319,7 +308,6 @@
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>remove_role</code></h3><p>Removes an eligible role from a server member.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above (below ceiling)</div></div>
         <div class="card cmd-card" data-tier="staff"><span class="pill">AI TOOL</span><h3><code>propose_moderation</code></h3><p>Drafts moderation actions for staff approval.</p><div class="role-gate">Limited to: #red-phone — Secret Service & above</div></div>
 
-        <!-- Chief of Staff -->
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">COMMAND</span><h3><code>!reset</code></h3><p>Clears Vixen's <code>#red-phone</code> Gemini Neon context buffer.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>create_channel</code></h3><p>Creates text, voice, or category channels.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>rename_channel</code></h3><p>Renames existing channels cleanly.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
@@ -328,7 +316,6 @@
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>create_role</code> & <code>rename_role</code></h3><p>Creates or renames roles on demand.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
         <div class="card cmd-card" data-tier="chief"><span class="pill gold">AI TOOL</span><h3><code>set_channel_overwrite</code></h3><p>Updates channel permission overwrites.</p><div class="role-gate">Limited to: Chief of Staff & Supreme Leader</div></div>
 
-        <!-- Supreme Leader -->
         <div class="card cmd-card" data-tier="supreme"><span class="pill crown">SUPREME</span><h3><code>delete_channel</code></h3><p>Permanently deletes a channel or category.</p><div class="role-gate">Limited to: Supreme Commander (Supreme Leader)</div></div>
         <div class="card cmd-card" data-tier="supreme"><span class="pill crown">SUPREME</span><h3><code>delete_role</code> & <code>reorder_role</code></h3><p>Deletes roles or alters role hierarchy positions.</p><div class="role-gate">Limited to: Supreme Commander (Supreme Leader)</div></div>
         <div class="card cmd-card" data-tier="supreme"><span class="pill crown">SUPREME</span><h3><code>set_role_permissions</code></h3><p>Mutates role permission bitfields.</p><div class="role-gate">Limited to: Supreme Commander (Supreme Leader)</div></div>
@@ -337,7 +324,6 @@
     </div>
   </section>
 
-  <!-- PAGE 4: VISA DESK & RANKS -->
   <section id="page-ranks" class="page">
     <div class="subpage">
       <div class="subpage-head">
@@ -360,7 +346,6 @@
     </div>
   </section>
 
-  <!-- PAGE 5: BLACK MARKET & ATTACHÉS -->
   <section id="page-market" class="page">
     <div class="subpage">
       <div class="subpage-head">
@@ -381,7 +366,6 @@
     </div>
   </section>
 
-  <!-- PAGE 6: MIDNIGHT CARDS & TOOLS -->
   <section id="page-midnight" class="page">
     <div class="subpage">
       <div class="subpage-head">
@@ -400,7 +384,6 @@
     </div>
   </section>
 
-  <!-- PAGE 7: DEPLOY FOR CLIENTS -->
   <section id="page-deploy" class="page">
     <div class="subpage">
       <div class="subpage-head">
@@ -420,4 +403,25 @@
   <script>
     let activeTier = 'all';
     function openPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+      const el = document.getElementById('page-' + id);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    function setTier(tier) {
+      activeTier = tier;
+      document.querySelectorAll('.filter-chip').forEach(b => b.classList.toggle('active', b.dataset.tier === tier));
+      filterCommands();
+    }
+    function filterCommands() {
+      const q = document.getElementById('cmdFilter').value.toLowerCase();
+      document.querySelectorAll('.cmd-card').forEach(c => {
+        const matchesTier = activeTier === 'all' || c.dataset.tier === activeTier;
+        const matchesText = c.innerText.toLowerCase().includes(q);
+        c.style.display = matchesTier && matchesText ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
