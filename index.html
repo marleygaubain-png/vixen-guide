@@ -296,7 +296,7 @@
       <div class="cards" id="cmdCards">
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3><code>!apply</code></h3><p>Text-command fallback to submit a rank-up application in chat.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Visa Desk Button & Modals</h3><p>Private 2-step dropdown + 3-question Gemini Neon application flow.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
-        <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Attaché Role Toggles</h3><p>Self-assign/remove Aerial, Street, SWAT, Imports, and Propaganda Subscriber.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
+        <div class="card cmd-card" data-tier="member"><span class="pill ok">MEMBER</span><h3>Attaché Role Toggles</h3><p>Self-assign/remove Aerial, Street, SWAT, Imports, and State Dispatch.</p><div class="role-gate">Limited to: Tourist Visa & above (all members)</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!shop20</code></h3><p>Displays all 20 Embassy Black Market items with prices and descriptions.</p><div class="role-gate">Limited to: #black-market members</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!supply</code> & <code>!bounty</code></h3><p>Supply crate runs and credit bounties on friends inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members</div></div>
         <div class="card cmd-card" data-tier="member"><span class="pill gold">MARKET</span><h3><code>!heist</code> & <code>!coinflip</code></h3><p>Crew heists and 50/50 credit flips strictly inside <code>#black-market</code>.</p><div class="role-gate">Limited to: #black-market members</div></div>
@@ -360,7 +360,7 @@
         <div class="card"><span class="pill ok">STREET</span><h3>Street Attaché</h3><p>GTA V FiveM / CityLife RP sessions and crew meetups.</p></div>
         <div class="card"><span class="pill ok">SWAT</span><h3>SWAT Attaché</h3><p>Apex Legends and competitive shooter squad pings.</p></div>
         <div class="card"><span class="pill ok">IMPORTS</span><h3>Imports Attaché</h3><p>Forza Horizon, BeamNG, Farming Sim, and car/sim lobbies.</p></div>
-        <div class="card"><span class="pill ok">ALERTS</span><h3>Propaganda Subscriber</h3><p>Opt-in alerts for livestreams, TikTok uploads, and server announcements.</p></div>
+        <div class="card"><span class="pill ok">ALERTS</span><h3>State Dispatch</h3><p>Opt-in alerts for livestreams, TikTok uploads, and server announcements.</p></div>
       </div>
     </div>
   </section>
@@ -383,8 +383,8 @@
         </div>
         <div class="card">
           <span class="pill gold">HOW TO REDEEM</span>
-          <h3>Shop & Redeem in #black-market</h3>
-          <p>Run <code>!shop20</code> to inspect all 20 tiers, check your credit balance, and redeem rewards inside <code>#black-market</code>. Rare perks help when applying for <strong>Contraband Kingpin</strong>.</p>
+          <h3>!shop20 vs. !shop (Two Systems)</h3>
+          <p><code>!shop20</code> (<code>embassy_games.js</code>) displays the fixed <strong>20-item Black Market catalog</strong> below (250–50,000 cr) inside <code>#black-market</code>. <code>!shop</code> (<code>shop.js</code>) pulls from the separate SQLite <code>shop_items</code> table holding the 10 <code>MORE_SHOP</code> perks plus any custom items stocked via <code>!shop add</code>.</p>
         </div>
         <div class="card">
           <span class="pill">EXPANSION PACK</span>
